@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>PoE2 Zone Pathing Strategies | GuyThatDies Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to strategies</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">PoE2 Zone Strategies</span>
+        <span class="brand-subtitle" id="header-meta">Offline viewer · GuyThatDies &amp; Collabs</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="open-sources-btn">Sources &amp; Videos</button>
+        <label class="btn file-btn" for="json-file-input">Load JSON</label>
+        <input type="file" id="json-file-input" accept=".json,application/json" class="visually-hidden">
+        <button type="button" class="btn icon-btn" id="theme-toggle-btn" aria-label="Toggle color scheme">
+          <span class="theme-label-dark">Dark mode</span>
+          <span class="theme-label-light">Light mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Acts and Zones">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Acts &amp; Zones</span>
+      </div>
+      <nav aria-label="Act and Zone jump links" id="sidebar-nav">
+        <p class="muted-note">Loading navigation…</p>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <h1 id="page-heading" tabindex="-1">PoE2 Campaign Pathing &amp; Routing Strategies</h1>
+      <p class="lead" id="dataset-summary">
+        Loading dataset from <code>data/poe2_zone_strategies.js</code>…
+      </p>
+
+      <section aria-label="Filters" class="filter-panel">
+        <search>
+          <form class="filter-form" id="filter-form">
+            <div class="filter-row">
+              <div class="field-group search-group">
+                <label for="search-input">Search zones, tips, or verbatim quotes</label>
+                <input
+                  type="search"
+                  id="search-input"
+                  name="q"
+                  placeholder="e.g. Kopec, wall, checkpoint, Spears, Red Vale… (press /)"
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field-group">
+                <label for="act-select">Act</label>
+                <select id="act-select" name="act">
+                  <option value="all">All Acts</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="video-select">Source video</label>
+                <select id="video-select" name="video">
+                  <option value="all">All videos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-row filter-row-secondary">
+              <div class="category-chips" id="category-chips" role="group" aria-label="Category tags"></div>
+              <div class="filter-toggles">
+                <label class="checkbox-label" for="contradictions-only">
+                  <input type="checkbox" id="contradictions-only">
+                  <span>Contradictions / nuances only</span>
+                </label>
+                <button type="button" class="btn btn-subtle" id="toggle-all-quotes-btn" aria-expanded="false">
+                  <span class="expand-label">Expand all quotes</span>
+                  <span class="collapse-label">Collapse all quotes</span>
+                </button>
+                <button type="button" class="btn btn-subtle" id="reset-filters-btn">Reset</button>
+              </div>
+            </div>
+          </form>
+        </search>
+
+        <div class="results-bar">
+          <p id="results-count" class="results-count">Showing 0 tips</p>
+          <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </section>
+
+      <div id="strategies-root" class="strategies-root"></div>
+    </main>
+  </div>
+
+  <dialog id="sources-dialog" class="sources-dialog" closedby="any" aria-labelledby="sources-dialog-title">
+    <div class="dialog-header">
+      <h1 id="sources-dialog-title">Analyzed Videos &amp; Dataset Metadata</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-subtle" aria-label="Close dialog">Close</button>
+      </form>
+    </div>
+    <div id="sources-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script src="data/poe2_zone_strategies.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
